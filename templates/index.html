@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block body %}
+<section><h1>Реестр лесополос</h1>
+<form id="upload" method="post" enctype="multipart/form-data" action="/upload">
+<input hidden type="file" name="files" accept=".tif,.tiff" multiple id="files">
+<button type="button" id="choose">＋ Загрузить GeoTIFF</button>
+</form></section>
+<div id="notice" role="status"></div>
+<dialog><form id="confirm"><h2>Анализ снимков</h2><p>Выберите снимки с каналами R, G, B и NDVI на общей сетке. До 256 МБ на загрузку.</p><output></output><section><button type="button" id="cancel">Отмена</button><button>Начать анализ</button></section></form></dialog>
+<form class="filters">
+<label>Номер<input name="search_id" type="number" placeholder="Любой"></label>
+<label>Состояние<select name="quality"><option value="">Все состояния</option>{% for k,v in qualities.items() %}<option value="{{k}}" {{'selected' if request.args.quality==k}}>{{v}}</option>{% endfor %}</select></label>
+{% for key,title in [('ndvi_min','NDVI от'),('ndvi_max','NDVI до'),('area_min','Площадь от, м²'),('area_max','Площадь до, м²')] %}
+<label>{{title}}<input name="{{key}}" type="number" step="any" value="{{request.args.get(key,'')}}" placeholder="—"></label>
+{% endfor %}
+<label>Сортировка<select name="sort_by">{% for k,v in [('id','По номеру'),('ndvi','По NDVI'),('area_m2','По площади')] %}<option value="{{k}}" {{'selected' if request.args.sort_by==k}}>{{v}}</option>{% endfor %}</select></label>
+<button>Применить</button><a href="/">Сбросить</a>
+</form>
+<section><h2>Участки · {{rows|length}}</h2><button id="switch">Таблица</button></section>
+<div class="grid" id="catalog">
+{% for r in rows %}
+<a class="card" href="/strip/{{r.id}}">
+<img loading="lazy" src="/api/image/{{r.default_img}}" alt="Снимок участка {{r.id}}">
+<div><strong>№ {{r.id}}</strong><span class="tag">{{qualities.get(r.quality,r.quality)}}</span></div>
+<div>NDVI <b>{{'%.3f'|format(r.ndvi)}}</b><span>{{'%.2f'|format(r.area_m2/10000)}} га</span></div>
+</a>
+{% else %}
+<article>{% if request.args %}По этим условиям участков нет. <a href="/">Сбросить фильтры</a>{% else %}Загрузите первый снимок с каналами R, G, B и NDVI. Здесь появятся найденные лесополосы.{% endif %}</article>
+{% endfor %}
+</div>
+<script src="/static/upload.js"></script>
+{% endblock %}

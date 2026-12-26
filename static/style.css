@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f1;color:#182e24;font:16px/1.5 system-ui,sans-serif}
+header{background:#103d30;color:white}
+main,nav{width:min(1200px,92%);margin:auto}
+main{padding:32px 0 70px}
+nav,section,.card div,article div,.filters{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:72px;font-size:14px;color:#c3d9cf}
+nav a{font-size:22px;color:white;letter-spacing:-1px}
+a{color:#146249;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;margin:12px 0}
+button,input,select{font:inherit;border:1px solid #ccd6cd;border-radius:8px;padding:10px;min-height:44px;background:white;color:inherit;cursor:pointer}
+button{background:#146249;color:white;padding:11px 19px;border:0;font-weight:600}
+button:hover{background:#0a4935}
+button:disabled{opacity:.6}
+#switch,#cancel{background:#dfe9df;color:#124431}
+.filters{flex-wrap:wrap;align-items:end;padding:22px 0;border-block:1px solid #d7ded5;margin:22px 0}
+label{flex:1;min-width:94px;font-size:13px;color:#486153}
+input,select{display:block;width:100%;margin-top:6px;font-size:15px}
+select{min-width:155px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:20px}
+.card,article,dialog{border:1px solid #d7ded5;background:white;border-radius:14px;overflow:hidden;color:inherit}
+.card:hover{border-color:#146249;text-decoration:none}
+.card img{display:block;width:100%;aspect-ratio:1.55;object-fit:contain;background:#13291e}
+.card div{padding:14px 17px 0}
+.card div:last-child{padding-bottom:16px}
+.card div span{margin-left:auto}
+.tag{background:#e7f3df;color:#295831;padding:5px 10px;border-radius:6px;font-size:13px}
+article{grid-column:1/-1;padding:22px}
+article div{padding:12px 0;border-bottom:1px solid #edf0ea;flex-wrap:wrap}
+.table{display:block}
+.table .card{display:grid;grid-template-columns:90px 1fr 1fr;margin-bottom:6px;align-items:center}
+.table .card div{padding:8px}
+dialog{width:min(440px,94%);padding:26px}
+dialog::backdrop{background:#031f19aa}
+output{display:block;overflow-wrap:anywhere;margin:20px 0}
+#notice:not(:empty){padding:16px;background:#e0ecda}
+@media(max-width:650px){
+nav span{display:none}
+section,.filters{align-items:stretch;flex-direction:column}
+section{margin:18px 0}
+.table .card{grid-template-columns:1fr}
+.table img{display:none}
+.filters:has(+section){display:grid;grid-template-columns:1fr 1fr}
+label,select{min-width:0}
+.filters a{padding:12px}
+}
+[hidden]{display:none}

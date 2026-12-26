@@ -16,6 +16,7 @@ from model import UNet, bce_dice_loss
 
 
 def prepare(folder, output):
+    reference = None
     bands = []
     for name in ("B04", "B03", "B02", "B08"):
         with rasterio.open(folder / f"{name}.tif") as src:
@@ -176,13 +177,13 @@ def main():
     if args.command == "prepare":
         prepare(args.folder, args.output)
         return
+    if args.command == "predict":
+        from analysis import load_model
+
+        predict(load_model(args.weights), args.image, args.output, args.min_pixels)
+        return
     model = UNet().to("cuda" if torch.cuda.is_available() else "cpu")
-    if args.command == "train":
-        train(model, args.folder, args.epochs, args.output)
-    else:
-        checkpoint = torch.load(args.weights, map_location="cpu", weights_only=True)
-        model.load_state_dict(checkpoint.get("model_state_dict", checkpoint))
-        predict(model, args.image, args.output, args.min_pixels)
+    train(model, args.folder, args.epochs, args.output)
 
 
 if __name__ == "__main__":

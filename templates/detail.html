@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Лесополоса № {{strip.id}}{% endblock %}
+{% block body %}
+<a href="/">← Реестр лесополос</a>
+<section><h1>Лесополоса № {{strip.id}}</h1><span class="tag">{{qualities.get(strip.quality,strip.quality)}}</span></section>
+<div class="grid">
+{% for label,path in [('Спутниковый снимок',strip.default_img),('Маска U-Net',strip.mask_img),('Индекс NDVI',strip.ndvi_img)] %}
+<a class="card" href="/api/image/{{path}}"><img src="/api/image/{{path}}" alt="{{label}}"><div>{{label}}</div></a>
+{% endfor %}
+</div>
+<section><h2>Характеристики</h2><a href="/api/strips/{{strip.id}}">Открыть JSON</a></section>
+<article>
+{% for label,value in [('Средний NDVI','%.3f'|format(strip.ndvi)),('Площадь','%.0f м²'|format(strip.area_m2)),('Средняя ширина','%.1f м'|format(strip.width_m)),('Длина скелета','%.0f м'|format(strip.length_m)),('Плотность','%.3f'|format(strip.density))] %}
+<div>{{label}}<b>{{value}}</b></div>
+{% endfor %}
+<div>Центр участка<a href="https://www.openstreetmap.org/?mlat={{strip.lat}}&mlon={{strip.lon}}&zoom=15">{{'%.6f, %.6f'|format(strip.lat,strip.lon)}}</a></div>
+</article>
+{% endblock %}

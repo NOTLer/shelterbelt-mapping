@@ -5,3 +5,7 @@ __pycache__/
 data/
 results/
 .ruff_cache/
+instance/
+*.sql
+*.tiff
+.env
